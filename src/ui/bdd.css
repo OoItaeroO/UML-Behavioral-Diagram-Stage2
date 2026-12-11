@@ -1,0 +1,40 @@
+/* Block Definition Diagram canvas. BddShapes.tsx draws with SVG attributes, so
+   exported files look the same; these rules only add the editing states. */
+
+.bdd-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.bdd-canvas.mode-add-block,
+.bdd-canvas.mode-connect {
+  cursor: crosshair;
+}
+
+.bdd-canvas.mode-select .bdd-block {
+  cursor: move;
+}
+
+.bdd-canvas.mode-select .bdd-relation {
+  cursor: pointer;
+}
+
+.bdd-block.selected .bdd-outline,
+.bdd-block.pending .bdd-outline {
+  stroke: #2563eb;
+  stroke-width: 2.5;
+}
+
+.bdd-relation.selected .bdd-line,
+.bdd-relation.selected .bdd-end {
+  stroke: #2563eb;
+  stroke-width: 2.2;
+}
+
+.bdd-relation.selected text {
+  fill: #2563eb;
+}

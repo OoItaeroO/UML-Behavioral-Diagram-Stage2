@@ -7,7 +7,7 @@ import { ArrowMarkers, drawnBoxes, UML_THEME, UmlDiagram } from './UmlShapes';
 
 const PADDING = 24;
 // Characters XML 1.0 cannot carry at all, even escaped (imported names may hold them).
-const NOT_XML = /[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
+export const NOT_XML = /[^\t\n\r\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu;
 
 /** The box around everything drawnBoxes lists. */
 export function diagramBounds(graph: VisibleGraph): Box {

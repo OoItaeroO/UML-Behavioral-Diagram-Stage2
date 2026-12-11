@@ -55,6 +55,10 @@ describe('Stage 2 shared diagramContract & Smart Open detection', () => {
     ).toBe('activity');
   });
 
+  it('detects Block Definition Diagram files by their format header', () => {
+    expect(detectDiagramKind({ format: DIAGRAM_FORMATS.bdd, version: 1, blocks: [], relations: [] })).toBe('bdd');
+  });
+
   it('returns null for unknown payloads', () => {
     expect(detectDiagramKind(null)).toBeNull();
     expect(detectDiagramKind([])).toBeNull();

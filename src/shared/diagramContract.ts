@@ -4,12 +4,13 @@
  * and automatic JSON schema detection for the global Smart Open workflow.
  */
 
-export type DiagramKind = 'state-machine' | 'sequence' | 'activity';
+export type DiagramKind = 'state-machine' | 'sequence' | 'activity' | 'bdd';
 
 export const DIAGRAM_FORMATS = {
   'state-machine': 'state-machine-diagram',
   sequence: 'sequence-diagram',
   activity: 'activity-diagram-layout',
+  bdd: 'block-definition-diagram',
 } as const;
 
 export interface ProcessAlgebraMeta {
@@ -29,9 +30,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * Automatically identifies which behavioral diagram workspace owns a parsed JSON payload.
+ * Automatically identifies which diagram workspace owns a parsed JSON payload.
  * Priority:
- *  1. Explicit `format` header (`state-machine-diagram`, `sequence-diagram`, `activity-diagram-layout`)
+ *  1. Explicit `format` header (`state-machine-diagram`, `sequence-diagram`, `activity-diagram-layout`,
+ *     `block-definition-diagram`)
  *  2. Schema feature detection across all Stage 1 / external / Pretty formats.
  */
 export function detectDiagramKind(parsed: unknown): DiagramKind | null {
@@ -48,6 +50,9 @@ export function detectDiagramKind(parsed: unknown): DiagramKind | null {
     }
     if (fmt === DIAGRAM_FORMATS.activity || fmt.includes('activity')) {
       return 'activity';
+    }
+    if (fmt === DIAGRAM_FORMATS.bdd) {
+      return 'bdd';
     }
   }
 

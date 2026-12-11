@@ -24,6 +24,13 @@
    - 支援泳道感知 Sugiyama 智慧排版與 PrettyAD 結構化排版、17 種 UML 節點符號、Pin、可中斷／結構化區域、註解、程序代數對話框、Undo/Redo 與 JSON/SVG/PNG 匯出。
    - **階層子活動 Subactivity（Group I&P，`julie0128ni/activity_diagram_IP` @ `16ab261`）**：右鍵節點 **Create Subactivity Rooted Here**；右鍵虛線框 **Create Enclosing / Nested Subactivity**、**Modify Subactivity**（橘＝可移除、綠＝可加入、藍＝必須保留，右鍵 **Accept / Reject Update** 或 Esc）、**Remove Subactivity**（保留節點）。驗證單一入口、Fork/Join 不可被切開、巢狀不可部分重疊；破壞子活動的一般編輯會被擋下並還原。子活動存在同一份 Activity JSON 的 `hierarchies` 欄位，與 Undo/Redo、Save to Browser、Save JSON（Ctrl+S）、Smart Open、Export SVG/PNG 共用。範例選單內有「子活動 Subactivity 示範（三層巢狀）」。
 
+### Block Definition Diagram（Groups M&N）
+第四個分頁是一張空白畫布，用來手動繪製 SysML 區塊定義圖：
+- **區塊**：雙擊空白處，或按 `+ Block` 後點畫布。類型有 `«block»`、`«interfaceBlock»`、`«constraint»`、`«valueType»`，可在右側填寫 `parts`、`values`、`operations`、`constraints`。
+- **關係**：選擇組合、聚合、關聯、繼承或相依，按 `+ 關係` 後依序點兩個區塊（組合／聚合先點「整體」，繼承先點「子」區塊）；可填名稱與兩端多重性。
+- 拖曳移動、滾輪縮放、`Delete` 刪除、`Ctrl+Z` / `Ctrl+Y` 復原重做；支援瀏覽器存檔、JSON 開啟／儲存與 SVG 匯出。
+- 目前不含自動排版與 Process Algebra。
+
 ---
 
 ## 快速開始（本機啟動）
@@ -66,6 +73,7 @@ py scripts/run_checks.py
 | **State Machine** | 本系統匯出 JSON（`format: "state-machine-diagram"` / `schemaVersion: "1.0" | "1.1"`）、Group M 外部邏輯圖 JSON、Group N `*.smd.json`（`0.1.0-draft`） |
 | **Sequence** | 本系統匯出 JSON（`format: "sequence-diagram"`）、J&K `LayoutModel` / `RawDiagram` JSON、Pretty Sequence（`algebra` + `model.participants`）JSON |
 | **Activity** | Q&T 存檔 JSON（`format: "activity-diagram-layout"` v1 / v2，可含 Group I&P `hierarchies`）、一般泳道活動圖 JSON（連線 `kind` 或 `type: "objectFlow"`）、PrettyAD Diagram Model JSON |
+| **Block Definition** | 本系統匯出 JSON（`format: "block-definition-diagram"`） |
 
 ---
 
@@ -91,6 +99,7 @@ UML-Behavioral-Diagram-Stage2/
 │   ├── ui/                             # StateMachineWorkspace、SequenceWorkspace、ActivityWorkspace 等
 │   ├── model/ & layout/ & editor/      # Groups M&N State Machine 核心引擎
 │   ├── sequence/                       # Groups J&K Sequence 最新引擎（含 pretty/ 與 nesting.js）
+│   ├── bdd/                            # Groups M&N Block Definition Diagram（資料、繪圖、存檔）
 │   └── activity/                       # Activity 腳本單例載入器（loadActivityEngine.ts）
 └── tests/                              # 22 組自動化測試（含 Stage 1 回歸 + Stage 2 整合、J 組幾何與靜態腳本語法驗證）
 ```
